@@ -1,6 +1,7 @@
 """README などの Markdown の相対リンクと、バッククォートで書いたファイルのパスが切れていないこと。"""
 import re
 import subprocess
+import unicodedata
 import unittest
 from pathlib import Path
 
@@ -38,6 +39,24 @@ class DocsLinkTests(unittest.TestCase):
                     missing.append(f"{md.relative_to(ROOT)}: {ref}")
         self.assertEqual(missing, [])
 
+    def test_bold_markers_render(self):
+        # CommonMark の決まり：開く ** の内側が記号（「 など）なら、外側は空白か記号でないと太字にならない（閉じる側も同じ）。
+        # 「**「…」**です」は GitHub で ** のまま出るので、<b> を使う
+        def kind(ch):
+            return "space" if not ch or ch.isspace() else "punct" if unicodedata.category(ch)[0] in "PS" else "word"
+        found = []
+        for md in markdown_files():
+            text = re.sub(r"```.*?```", "", md.read_text(encoding="utf-8"), flags=re.S)
+            for line in text.splitlines():
+                line = re.sub(r"`[^`]*`", "x", line)
+                marks = [m.start() for m in re.finditer(r"(?<!\*)\*\*(?!\*)", line)]
+                for n, pos in enumerate(marks):
+                    before, after = kind(line[pos - 1] if pos else ""), kind(line[pos + 2:pos + 3])
+                    inner, outer = (after, before) if n % 2 == 0 else (before, after)
+                    if inner == "space" or (inner == "punct" and outer == "word"):
+                        found.append(f"{md.relative_to(ROOT)}: {line.strip()[:60]}")
+                        break
+        self.assertEqual(found, [])
 
 if __name__ == "__main__":
     unittest.main()

@@ -3,6 +3,8 @@
 <defs><clipPath id="c"><circle cx="64" cy="64" r="62"/></clipPath></defs>
 <circle cx="64" cy="64" r="62" fill="#f3e6cc"/>
 <g clip-path="url(#c)">
+<path d="M70 26 L84 22 Q92 21 92 30 L96 98 L87 98 L84 32 Q84 29 81 30 L71 33 Z" fill="#1d1612"/>
+<path d="M88 30 L91.5 96" stroke="#6b5a44" stroke-width="1.4"/>
 <path d="M10 128 C12 100 34 86 64 86 C94 86 116 100 118 128 Z" fill="#2b231c"/>
 <path d="M46 88 Q64 104 82 88" fill="none" stroke="#5a4632" stroke-width="3"/>
 <rect x="57" y="70" width="14" height="16" fill="#f1d6b8"/>
@@ -10,8 +12,8 @@
 <path d="M54.5 58 q3.5 -2.5 7 0 M66.5 58 q3.5 -2.5 7 0" fill="none" stroke="#3b2a17" stroke-width="2.2" stroke-linecap="round"/>
 <path d="M60.5 68 q3.5 2 7 0" fill="none" stroke="#3b2a17" stroke-width="1.8" stroke-linecap="round"/>
 <path d="M62 65 l-5 2 M66 65 l5 2" fill="none" stroke="#2b231c" stroke-width="2" stroke-linecap="round"/>
-<path d="M46 46 Q46 30 64 30 Q82 30 82 46 Q64 40 46 46 Z" fill="#1d1612"/>
-<rect x="56" y="18" width="16" height="16" rx="5" fill="#1d1612"/>
+<path d="M45 46 Q45 33 64 33 Q83 33 83 46 Q64 41 45 46 Z" fill="#1d1612"/>
+<rect x="57" y="24" width="14" height="12" rx="4" fill="#1d1612"/>
 <ellipse cx="64" cy="114" rx="11" ry="6" fill="#f1d6b8"/>
 <rect x="58" y="92" width="12" height="36" rx="3" fill="#d2b27a" stroke="#6b4f2a" stroke-width="1.5"/>
 </g>
