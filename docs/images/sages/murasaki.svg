@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="紫式部">
+<title>紫式部</title>
+<defs><clipPath id="c"><circle cx="64" cy="64" r="62"/></clipPath></defs>
+<circle cx="64" cy="64" r="62" fill="#f3e6cc"/>
+<g clip-path="url(#c)">
+<path d="M38 52 Q36 24 64 24 Q92 24 90 52 L100 128 L28 128 Z" fill="#1d1612"/>
+<path d="M10 128 C12 100 34 86 64 86 C94 86 116 100 118 128 Z" fill="#8c3a2e"/>
+<path d="M30 128 L36 92 L64 120 L92 92 L98 128 Z" fill="#7a2a2a"/>
+<path d="M35 128 L41 92 L64 117 L87 92 L93 128 Z" fill="#c9a227"/>
+<path d="M40 128 L46 92 L64 114 L82 92 L88 128 Z" fill="#4f6b3a"/>
+<path d="M45 128 L51 92 L64 111 L77 92 L83 128 Z" fill="#6b4a7a"/>
+<path d="M50 128 L56 92 L64 108 L72 92 L78 128 Z" fill="#f6e7c8"/>
+<rect x="57" y="70" width="14" height="16" fill="#f1d6b8"/>
+<ellipse cx="64" cy="58" rx="17" ry="20" fill="#f1d6b8"/>
+<path d="M54.5 58 q3.5 -2.5 7 0 M66.5 58 q3.5 -2.5 7 0" fill="none" stroke="#3b2a17" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M47 52 Q47 34 64 33 Q81 34 81 52 Q74 40 64 39 Q54 40 47 52 Z" fill="#1d1612"/>
+<path d="M47 50 Q44 78 48 104 L54 104 Q50 78 52 50 Z M81 50 Q84 78 80 104 L74 104 Q78 78 76 50 Z" fill="#1d1612"/>
+<circle cx="64" cy="68.5" r="1.8" fill="#b03a2e"/>
+<path d="M92 124 L101 96 A30 30 0 0 1 120 108 Z" fill="#f6e7c8" stroke="#b08d57" stroke-width="2"/>
+<path d="M92 124 L106 98 M92 124 L113 102 M92 124 L117 106" stroke="#c9a227" stroke-width="1.2"/>
+</g>
+<circle cx="64" cy="64" r="61" fill="none" stroke="#b08d57" stroke-width="4"/>
+</svg>

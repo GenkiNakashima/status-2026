@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="解決役（選んでいるところ）">
+<title>解決役（選んでいるところ）</title>
+<defs><clipPath id="c"><circle cx="64" cy="64" r="62"/></clipPath></defs>
+<circle cx="64" cy="64" r="62" fill="#f3e6cc"/>
+<g clip-path="url(#c)">
+<path d="M10 128 C12 100 34 86 64 86 C94 86 116 100 118 128 Z" fill="#d9c7a3"/>
+<rect x="57" y="70" width="14" height="16" fill="#d9c7a3"/>
+<ellipse cx="64" cy="58" rx="17" ry="20" fill="#d9c7a3"/>
+</g>
+<circle cx="64" cy="64" r="61" fill="none" stroke="#b08d57" stroke-width="4"/>
+</svg>

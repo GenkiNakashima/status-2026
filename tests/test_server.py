@@ -73,6 +73,8 @@ class AuditStreamTests(unittest.TestCase):
         partial = [e for e in ev if e["type"] == "partial"]
         self.assertEqual([p["field"] for p in partial], ["warning", "solution", "fix_actions"])
         self.assertNotIn("{{CASE}}", partial[0]["quote"])
+        # 拡張が賢人のアイコンを出せるように、だれのセリフかを ID で渡す
+        self.assertEqual([p.get("sage_id") for p in partial[:2]], ["michinaga", "seimei"])
         self.assertLess(types(ev).index("decision"), types(ev).index("partial"))
 
     def test_safe_gist_passes(self):

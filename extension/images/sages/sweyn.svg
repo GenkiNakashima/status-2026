@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="スヴェン1世">
+<title>スヴェン1世</title>
+<defs><clipPath id="c"><circle cx="64" cy="64" r="62"/></clipPath></defs>
+<circle cx="64" cy="64" r="62" fill="#f3e6cc"/>
+<g clip-path="url(#c)">
+<path d="M10 128 C12 100 34 86 64 86 C94 86 116 100 118 128 Z" fill="#7a2e1d"/>
+<path d="M28 100 Q64 80 100 100 L100 108 Q64 90 28 108 Z" fill="#b08d57"/>
+<path d="M44 50 Q42 32 64 31 Q86 32 84 50 Q86 62 81 70 L47 70 Q42 62 44 50 Z" fill="#6b4226"/>
+<rect x="57" y="70" width="14" height="16" fill="#f1d6b8"/>
+<ellipse cx="64" cy="58" rx="17" ry="20" fill="#f1d6b8"/>
+<path d="M54.5 58 q3.5 -2.5 7 0 M66.5 58 q3.5 -2.5 7 0" fill="none" stroke="#3b2a17" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M47 62 Q48 84 55 96 L59 108 L64 94 L69 108 L73 96 Q80 84 81 62 Q74 74 64 74 Q54 74 47 62 Z" fill="#6b4226"/>
+<path d="M55 69 Q64 64 73 69 Q64 71 55 69 Z" fill="#5a361e"/>
+<path d="M45 42 L45 24 L53 32 L58 18 L64 29 L70 18 L75 32 L83 24 L83 42 Z" fill="#c9a227" stroke="#8a6d3b" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="64" cy="37" r="2.6" fill="#b03a2e"/>
+</g>
+<circle cx="64" cy="64" r="61" fill="none" stroke="#b08d57" stroke-width="4"/>
+</svg>

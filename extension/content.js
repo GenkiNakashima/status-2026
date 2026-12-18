@@ -16,6 +16,23 @@
     if (ch.dryRun) dryRun = !!ch.dryRun.newValue;
   });
 
+  // ---------------------------------------------------------------- 賢人のアイコン（拡張に同梱した SVG。background が data: URL にして渡す）
+  const icons = {};
+  const waitingIcons = new Set(); // 届く前に作った <img>。届いたら差し込む
+  function setIcon(img, id) {
+    img.dataset.sage = id;
+    if (icons[id]) img.src = icons[id];
+    else waitingIcons.add(img);
+  }
+  try {
+    chrome.runtime.sendMessage({ type: "sageIcons" }, (r) => {
+      if (chrome.runtime.lastError || !r || !r.ok) return; // 読めなくても、カードは丸い枠だけで出る
+      Object.assign(icons, r.icons);
+      for (const img of waitingIcons) if (icons[img.dataset.sage]) img.src = icons[img.dataset.sage];
+      waitingIcons.clear();
+    });
+  } catch (e) { /* 拡張の外（テストのページなど） */ }
+
   // ---------------------------------------------------------------- Upload files で選ばれたファイルを覚えておく
   const picked = new Map(); // 名前 -> File
   function remember(files) {
@@ -133,7 +150,16 @@
   .head.ok { background: #1f4d2b; }
   .body { padding: 16px 20px; font-size: 14px; line-height: 1.7; }
   .plain { background: #fff; border-left: 4px solid #c0392b; padding: 10px 12px; margin: 0 0 14px; font-size: 15px; font-weight: 600; }
-  .quote { margin: 10px 0; padding: 10px 12px; background: #f3e6cc; border-radius: 8px; }
+  /* 賢人：左に丸いアイコン、右に吹き出し（角丸＋しっぽ） */
+  .quote { display: flex; align-items: flex-start; gap: 12px; margin: 12px 0; }
+  .quote[hidden] { display: none; }
+  .quote .icon { flex: none; width: 52px; height: 52px; border-radius: 50%; background: #f3e6cc; box-shadow: 0 0 0 2px #b08d57;
+    object-fit: cover; }
+  .quote .bubble { position: relative; flex: 1; min-width: 0; padding: 8px 12px 10px; background: #f3e6cc; border-radius: 12px; }
+  .quote .bubble::before { content: ""; position: absolute; left: -9px; top: 17px; border-style: solid; border-width: 8px 9px 8px 0;
+    border-color: transparent #f3e6cc transparent transparent; }
+  .quote.warn .bubble { background: #f6dcc8; }
+  .quote.warn .bubble::before { border-right-color: #f6dcc8; }
   .quote .who { font-size: 12px; color: #6b4f2a; font-weight: 700; }
   .quote .text.pending { color: #8a7454; }
   .fix { margin-top: 10px; }
@@ -181,14 +207,24 @@
       const body = el("div", "body");
       const plain = el("p", "plain", "内容を確かめています。判定が出るまで、この操作は保留しています。");
       plain.style.borderLeftColor = "#b08d57";
-      const warn = el("div", "quote");
-      const warnWho = el("div", "who", "⚡ 警告");
-      const warnText = el("div", "text pending", "……");
-      warn.append(warnWho, warnText);
-      const sol = el("div", "quote");
-      const solWho = el("div", "who", "💡 解決の知恵");
-      const solText = el("div", "text pending", "……");
-      sol.append(solWho, solText);
+      const sageRow = (cls, who, sageId, alt) => {
+        const row = el("div", `quote ${cls}`);
+        const icon = el("img", "icon");
+        icon.alt = alt;
+        icon.width = icon.height = 52;
+        setIcon(icon, sageId);
+        const bubble = el("div", "bubble");
+        const whoEl = el("div", "who", who);
+        const text = el("div", "text pending", "……");
+        bubble.append(whoEl, text);
+        row.append(icon, bubble);
+        return { row, icon, whoEl, text };
+      };
+      // 警告は道長と決まっている。解決役はセリフが届くまで分からないので、影だけのアイコンで待つ
+      const W = sageRow("warn", "⚡ 警告", "michinaga", "藤原道長");
+      const S = sageRow("sol", "💡 解決の知恵", "pending", "解決役の賢人");
+      const [warn, warnWho, warnText] = [W.row, W.whoEl, W.text];
+      const [sol, solWho, solText] = [S.row, S.whoEl, S.text];
       const fix = el("div", "fix");
       const meta = el("div", "meta");
       const agent = el("div", "agent", "AI エージェントがこの画面を操作している場合は、ここで止めて、利用者に確認してください。");
@@ -233,6 +269,10 @@
             warnText.classList.remove("pending");
           } else if (ev.field === "solution") {
             solWho.textContent = `💡 解決の知恵：${ev.title}より`;
+            if (ev.sage_id) {
+              setIcon(S.icon, ev.sage_id);
+              S.icon.alt = ev.name || ev.title;
+            }
             solText.textContent = `「${ev.quote}」`;
             solText.classList.remove("pending");
           } else if (ev.field === "fix_actions") {
@@ -242,7 +282,7 @@
         final(ev) {
           const r = ev.result;
           self.partial({ field: "warning", title: r.warning.title, quote: r.warning.quote });
-          self.partial({ field: "solution", title: r.solution.title, quote: r.solution.quote });
+          self.partial({ field: "solution", title: r.solution.title, quote: r.solution.quote, sage_id: r.solution.sage_id, name: r.solution.name });
           self.partial({ field: "fix_actions", text: r.fix_actions });
           if (ev.plain) plain.textContent = ev.plain;
           const lines = [`対象：${ev.label}`, `類型：${r.incident_2026.reference_case}`, `判定：${r.engine}`];

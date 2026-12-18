@@ -75,6 +75,11 @@ async function main() {
     assert.strictEqual(bad.ok, false);
     assert.match(bad.error, /401/);
     console.log("ok: 拡張（service worker）から、ローカルAPIの接続テストが通る（Origin・トークンの確認を通過）");
+    const ic = JSON.parse(await evaluate(`new Promise((res) => chrome.runtime.sendMessage({ type: "sageIcons" }, (x) => res(JSON.stringify(x))))`));
+    assert.strictEqual(ic.ok, true, `賢人のアイコンが読めません：${ic.error}`);
+    assert.deepStrictEqual(Object.keys(ic.icons).sort(), ["michinaga", "murasaki", "pending", "seimei", "sweyn"]);
+    for (const u of Object.values(ic.icons)) assert.match(u, /^data:image\/svg\+xml;charset=utf-8,%3Csvg/);
+    console.log("ok: 拡張に同梱した賢人のアイコン（SVG）を、外部に取りに行かずに data: URL で渡せる");
     ws.close();
   } finally {
     if (ch) { const e = new Promise((r) => ch.once("exit", r)); ch.kill(); await Promise.race([e, sleep(3000)]); }

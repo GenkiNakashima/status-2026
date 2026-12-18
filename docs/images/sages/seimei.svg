@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="安倍晴明">
+<title>安倍晴明</title>
+<defs><clipPath id="c"><circle cx="64" cy="64" r="62"/></clipPath></defs>
+<circle cx="64" cy="64" r="62" fill="#f3e6cc"/>
+<g clip-path="url(#c)">
+<path d="M10 128 C12 100 34 86 64 86 C94 86 116 100 118 128 Z" fill="#fbf7ee" stroke="#b08d57" stroke-width="2"/>
+<path d="M46 88 Q64 104 82 88" fill="none" stroke="#6b4f2a" stroke-width="3"/>
+<path d="M30 104 Q36 116 34 128 M98 104 Q92 116 94 128" fill="none" stroke="#d9c7a3" stroke-width="2"/>
+<circle cx="64" cy="112" r="12.5" fill="none" stroke="#b03a2e" stroke-width="1.6"/>
+<path d="M64.0 101.5 L70.5 121.4 L53.5 109.1 L74.5 109.1 L57.5 121.4 Z" fill="none" stroke="#b03a2e" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="57" y="70" width="14" height="16" fill="#f1d6b8"/>
+<ellipse cx="64" cy="58" rx="17" ry="20" fill="#f1d6b8"/>
+<path d="M54.5 58 q3.5 -2.5 7 0 M66.5 58 q3.5 -2.5 7 0" fill="none" stroke="#3b2a17" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M60.5 68 q3.5 2 7 0" fill="none" stroke="#3b2a17" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M48 44 Q46 16 66 12 Q81 14 80 44 Z" fill="#1d1612"/>
+<path d="M50 33 Q64 29 79 33" fill="none" stroke="#3a2f26" stroke-width="2"/>
+<path d="M47 46 Q64 38 81 46" fill="none" stroke="#1d1612" stroke-width="4" stroke-linecap="round"/>
+</g>
+<circle cx="64" cy="64" r="61" fill="none" stroke="#b08d57" stroke-width="4"/>
+</svg>

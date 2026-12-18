@@ -128,14 +128,14 @@ def _partial_events(prepared: core.Prepared, fields: dict, sent: set) -> list[di
     w = fields.get("warning_quote")
     if w and "warning" not in sent and not core.foreign_company_mentioned(w, ids):
         sent.add("warning")
-        ev.append({"type": "partial", "field": "warning", "name": core.WARNING_SAGE["name"],
+        ev.append({"type": "partial", "field": "warning", "sage_id": core.WARNING_SAGE["id"], "name": core.WARNING_SAGE["name"],
                    "title": core.WARNING_SAGE["card_title"], "quote": core.fix_event_sentences(w, valid).replace(core.prompting.CASE_TOKEN, case)})
     sid, q = fields.get("solution_sage_id"), fields.get("solution_quote")
     pool = {s["id"] for s in prepared.solution_sages}
     if q and sid in pool and "solution" not in sent and not core.foreign_company_mentioned(q, ids):
         sent.add("solution")
         sage = core.SAGES[sid]
-        ev.append({"type": "partial", "field": "solution", "name": sage["name"], "title": sage["card_title"],
+        ev.append({"type": "partial", "field": "solution", "sage_id": sage["id"], "name": sage["name"], "title": sage["card_title"],
                    "quote": core.fix_event_sentences(q, valid).replace(core.prompting.CASE_TOKEN, case)})
     fx = fields.get("fix_actions")
     if fx and "fix" not in sent:

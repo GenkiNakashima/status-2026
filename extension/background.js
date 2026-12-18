@@ -51,7 +51,25 @@ chrome.runtime.onConnect.addListener((port) => {
   });
 });
 
+const SAGE_IDS = ["michinaga", "murasaki", "seimei", "sweyn", "pending"];
+let sageIcons = null;
+async function loadSageIcons() {
+  if (!sageIcons) {
+    const out = {};
+    for (const id of SAGE_IDS) {
+      const svg = await (await fetch(chrome.runtime.getURL(`images/sages/${id}.svg`))).text();
+      out[id] = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+    sageIcons = out;
+  }
+  return sageIcons;
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (msg && msg.type === "sageIcons") {
+    loadSageIcons().then((icons) => reply({ ok: true, icons })).catch((e) => reply({ ok: false, error: String(e) }));
+    return true;
+  }
   if (msg && msg.type === "health") {
     call("/v1/health", { method: "POST", body: "{}" }) // GET だと Chrome が Origin を付けず、ローカルAPIに断られる
       .then((r) => r.json())

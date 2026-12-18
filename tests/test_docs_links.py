@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)|<img[^>]*\ssrc=\"([^\"]+)\"")
 PATH_RE = re.compile(r"`((?:docs|extension|training|serving|status2026|hooks|tests|e2e)/[^`\s]*)`")
 # 作られるもの・置き場所の例（リポジトリには無くてよい）
 GENERATED = ("training/out/", "serving/adapter", "docs/hello2.md")
@@ -20,7 +20,7 @@ class DocsLinkTests(unittest.TestCase):
     def test_relative_links_resolve(self):
         broken = []
         for md in markdown_files():
-            for target in LINK_RE.findall(md.read_text(encoding="utf-8")):
+            for target in (a or b for a, b in LINK_RE.findall(md.read_text(encoding="utf-8"))):
                 if re.match(r"[a-z]+:", target) or target.startswith("#"):
                     continue  # http(s)・mailto・ページ内リンク
                 path = (md.parent / target.split("#")[0]).resolve()
