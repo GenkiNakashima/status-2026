@@ -1,13 +1,13 @@
 """Adaption（AutoScientist）で学習したLoRAアダプタを、OpenAI互換APIとしてローカル配信する最小サーバー。
 
   uv sync --extra serve
-  BASE_MODEL=Qwen/Qwen3.5-2B ADAPTER_DIR=serving/adapter \
+  BASE_MODEL=Qwen/Qwen3.5-4B ADAPTER_DIR=serving/adapter \
       uv run uvicorn serving.serve_local:app --host 127.0.0.1 --port 8765
 
   ADAPTER_DIR      : ダウンロードした .tgz を展開したフォルダ、または Hugging Face のリポジトリID
                      空文字にするとベースモデルだけを配信（比較評価用）
   BASE_MODEL       : 学習時に選んだベースモデル（AutoScientistの設定と必ず同じにする）。
-                     Qwen/Qwen3.5-2B（既定）か Qwen/Qwen3.5-4B
+                     Qwen/Qwen3.5-4B（既定・採用中の v2）か Qwen/Qwen3.5-2B
                      （16ビットで 2B は約4GB、4B は約9GB のメモリが必要）
   SERVED_MODEL_NAME: APIで名乗るモデル名（既定 status2026。プラグイン側の STATUS2026_MODEL_NAME と合わせる）
 
@@ -30,7 +30,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from serving.adapter_keys import is_vision_key, text_key
 
-BASE_MODEL = os.environ.get("BASE_MODEL", "Qwen/Qwen3.5-2B")
+BASE_MODEL = os.environ.get("BASE_MODEL", "Qwen/Qwen3.5-4B")  # 採用中の v2 は 4B
 ADAPTER_DIR = os.environ.get("ADAPTER_DIR", os.path.join(os.path.dirname(__file__), "adapter"))
 SERVED_NAME = os.environ.get("SERVED_MODEL_NAME", "status2026")
 TOKENIZER_SRC = os.environ.get("TOKENIZER_DIR", BASE_MODEL)  # チャットテンプレートはベース側のものを使う

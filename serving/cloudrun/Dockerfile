@@ -1,7 +1,7 @@
 # status2026 を vLLM（OpenAI互換API）で配信するコンテナ。Cloud Run の L4 で動かす前提。
 # ビルドの文脈はリポジトリの最上位（serving/cloudrun/deploy.sh が Cloud Build で組み立てる）。
 #
-#   BASE_MODEL : 学習時のベースモデル（Qwen/Qwen3.5-2B か Qwen/Qwen3.5-4B）
+#   BASE_MODEL : 学習時のベースモデル（採用中の v2 は Qwen/Qwen3.5-4B）
 #   ADAPTER    : 文脈内のアダプタのフォルダ（例 serving/adapter）か Hugging Face のID。空ならベースだけ
 #   VLLM_IMAGE : Qwen3.5 は vLLM の main 版が必要なため nightly を使う（deploy.sh が実際のダイジェストを記録する）
 ARG VLLM_IMAGE=vllm/vllm-openai:nightly

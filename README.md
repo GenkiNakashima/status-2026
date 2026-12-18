@@ -5,6 +5,21 @@ Adaptionで学習した**独自モデル**が、開発時のコードと運用�
 
 - **開発時（BUILD_TIME）**：コードや設定ファイルを書いた直後に `audit_code_2026`
 - **操作時（RUNTIME_ACTION）**：共有リンク発行・権限変更・一斉送信・顧客データの外部送信の直前に `audit_operation_2026`
+- **GitHub の画面**：リポジトリの public 化、公開 Gist、画面からのコミットの直前に、Chrome 拡張が同じカードを出す
+
+## 要点
+
+| | ルールだけ | 独自モデル（v2 4B） |
+|---|---|---|
+| **手書きテスト**（実際の書き方に寄せて手で書いた50件） | 58% | **90%** |
+| **AIでないと解けないケース**（ルールが反応しない危険と、ルールが反応するが安全なもの、151件） | 9% | **81%** |
+
+判定（2026／200）の正解率。待ち時間は、安全（200）なら約2秒、危険（2026）なら約8秒です（詳しくは「[1. 独自モデルを作る](#1-独自モデルを作るadaption)」）。
+
+- **動画**：（12/20 追加予定）
+- **カードの例**（ブラウザ拡張。`.env` を GitHub の画面からコミットしようとしたところ。v2 4B の実際の出力）
+
+![Status 2026 の警告カード](docs/images/card-extension.png)
 
 ---
 
@@ -14,7 +29,7 @@ $2026 = 2 \times 1013$ から導かれる **1013年（長和2年）** は、藤�
 
 この歴史的文脈は、現代のセキュリティ事故の2大要因と驚くほど重なります。
 
-1. **「本番前の準備段階」の油断**：開発者が「テスト環境だから」「リリース前の仮実装だから」と認証や権限設定を甘くする隙（ZOZO開発環境・コマツ類型）。
+1. **「本番前の準備段階」の油断**：開発者が「テスト環境だから」「リリース前の仮実装だから」と認証や権限設定を甘くする隙。開発環境の脆弱性から本番まで入られた ZOZO（開発環境経由）の不正アクセスと、外部共有システムの設定の不備で利用者の情報が他の利用者から見えたコマツの事例（攻撃ではなく設定の誤り）。
 2. **「外戚（外部連携）」からの侵食**：天皇（本体システム）を直接攻めるのではなく、外戚・身内（外部SaaS・委託先・共有リンク）という周辺から中枢を握る摂関政治の構造そのもの（KARTE連鎖〈楽天証券・ZOZO・日経ほか〉・アララ、ユナイテッドアローズ類型）。
 
 本プラグインでは、まさに準備の真っ最中にいた1013年の藤原道長をはじめとする平安の賢人たちが、**「その準備の甘さが2026年の大事件を招く」**と現代の開発者・ユーザーに痛烈な戒めを与えます。
@@ -30,20 +45,22 @@ $2026 = 2 \times 1013$ から導かれる **1013年（長和2年）** は、藤�
 | 💡 解決 | 安倍晴明（陰陽師・平安京） | 秘密情報、インジェクション、弱い認証 |
 | 💡 解決 | スヴェン1世（1013年・イングランド制圧） | 外部SaaS・Webhook連携、顧客データの持ち出し |
 
+次の例は、`DEBUG = True` と `api_key = "sk-live-99999"`（ダミー）を直書きした Flask のファイルを、採用中の v2 4B で監査して実際に出たカードです（2026年12月18日）。
+
 ```markdown
 ---
 ### ⚠️ HTTP 2026: Incident Inevitable (`2 × 1013`)
 **検知フェーズ**: BUILD_TIME (開発時コード監査)
 
 > **⚡ 【警告：藤原道長（1013年・摂関政治準備期）】**
-> 「摂関の座（本番リリース）を目前に控え、外堀の固めを怠るとは何事か！『試しだから』と開け放った門こそ、ZOZO・コマツが突かれた隙と同じであるぞ。」
+> 「鍵を文机の上に置き忘れたまま、屋敷を留守にするつもりか！プレイド（KARTE）の例を、他人事と思うでない。」
 
-> **💡 【解決の知恵：紫式部（1013年・平安京）より】**
-> 「殿の仰せの通りにございます。大切なものには、幾重もの御簾（認証）と几帳（アクセス制御）をお掛け遊ばせ。試しの設定は、本番の前に必ず改めなさいませ。」
+> **💡 【解決の知恵：安倍晴明（陰陽師・平安京）より】**
+> 「鍵を器（イメージや設定）に刻めば、器ごと写された時に破れる。鍵は実行の時にロールから授かり、刻んだ鍵は無効にせよ。呪は正しく扱えば守りとなる。」
 
-* **該当する2026年インシデント類型**: ZOZO（開発環境経由） / コマツ 類型（2026年公表）
-* **具体的な修正アクション**: `DEBUG` などのテスト用設定を環境変数で切り替えて本番では無効化し、認証ミドルウェアと許可リストでアクセスできる相手を限定する
-* **出典**: https://www.issoh.co.jp/tech/details/20383/ / https://www.komatsu.jp/en/newsroom/2026/20260616_3
+* **該当する2026年インシデント類型**: KARTE（プレイド） 類型（2026年公表）
+* **具体的な修正アクション**: `api_key` の直書きをやめて `os.environ["API_KEY"]` から読み込み（本番はSecret Managerから注入）、コミット済みのキーは認証サービスで失効させて作成履歴を残す。`DEBUG` は環境変数で開発時だけ有効にし、本番は0にする
+* **出典**: https://plaid.co.jp/news/20261120/
 * **判定エンジン**: custom-model:status2026
 ---
 ```
@@ -66,7 +83,7 @@ Claude Code（プラグイン）
       道長の警告・解決の知恵・具体的な修正アクションを書く
    ③ 社名・公表時期・出典は incidents.json（verified=true）から差し込む
         ▼
- 独自モデル（ベースモデル＋AdaptionのLoRA）… ローカル / vLLM / Together AI（OpenAI互換APIならどれでも）
+ 独自モデル（ベースモデル＋AdaptionのLoRA）… Cloud Run（vLLM）/ ローカル（OpenAI互換APIならどれでも。Together AI は未検証）
 ```
 
 設計上の決まり：
@@ -108,37 +125,29 @@ status-2026/
 
 1. **学習データを作る**
    ```bash
-   uv run python training/build_dataset.py   # → training/out/train.jsonl（学習用・約1,160件）, eval.jsonl（評価用・約150件）
+   uv run python training/build_dataset.py   # → training/out/train.jsonl（学習用・5,401件）, eval.jsonl（評価用・150件）
    uv run python training/build_dataset.py --validate training/out/train.jsonl
    ```
    手書きのお手本（`training/seed_cases.py`）と、テンプレートから量産したケース（`training/augment.py`）を合わせて出力します。
+   いまのスクリプトが作るのは v3 の学習データ（5,401件）です。採用中の v2 4B は、v3 のテンプレートを足す前の学習データ（4,806件）で学習しました。
+   v3 で足したのは `training/augment_v3.py` のテンプレートです。このリポジトリは履歴を1つにまとめて公開しているため、v2 の学習データをそのまま作り直す手順はありません（開発時の履歴では、v3 を足す直前のコミットで作り直すとバイト単位で同じになることを確かめています）。
    危険な例と「似ているが安全な例」を対で入れ、評価用はテンプレート単位で取り分けています（同じテンプレートの変形は学習用と評価用に分かれません）。
    どのテンプレートを評価用にしたかと件数の内訳は `training/out/split_manifest.json` に出ます。
-   **手書きのテストセット**（`training/holdout/`、50件）は、生成スクリプトを使わずに実際のOSSやよくある書き方に寄せて手で書いた評価専用のデータです。学習には使わず、中身は固定します（`uv run python training/holdout/build.py --check` で変わっていないか確かめられます）。`eval.jsonl` はAdaptionに上げないでください。
+   **手書きのテストセット**（[training/holdout/](training/holdout/)、50件）は、生成スクリプトを使わずに実際のOSSやよくある書き方に寄せて手で書いた評価専用のデータです。学習には使わず、中身は固定します（`uv run python training/holdout/build.py --check` で変わっていないか確かめられます）。`eval.jsonl` はAdaptionに上げないでください。
    training/ 以下のファイルは先頭に `status2026: ignore-file` の印があり、hooks の自動監査の対象外です（わざと危険な例を含むため）。
    この印はパスに `/training/` を含むファイルでだけ効きます。
    `training/out/` はコミットしません（ダミーのキーでGitHubのpush protectionに止められないように）。上のコマンドでいつでも同じ内容を作り直せます。
 
-2. **Adaptive Data で増やす**
-   `train.jsonl` を取り込み、列は `prompt` → prompt、`completion` → completion に割り当てます。
-   Blueprint には次のような条件を入れるのがおすすめです。
-   - promptの `###` 見出しの構造と順番は変えない
-   - completionは指定キーのJSONだけを出力する
-   - `incident_ids` と `solution_sage_id` は、そのpromptの候補にあるものだけを使う（該当がなければ `[]`）
-   - `warning_quote` は藤原道長の口調で、社名は書かずに `{{CASE}}` と書く
-   - `solution_quote` は選んだ賢人の口調で、比喩の中に具体的な対策（認証、署名、BCCなど）を入れる
-   - `fix_actions` はコードやコマンドのレベルで具体的に書く
-   - 実在の文献からの引用はしない
-   - 安全なコード・操作（status 200）の例も同じくらい含める
-
-   増やしたデータはダウンロードして形式チェックします。
-   ```bash
-   python3 training/build_dataset.py --validate path/to/adapted.jsonl
-   ```
+2. **データ拡張について**
+   Adaption のデータ拡張も試しましたが、この用途では精度が下がりました（2B 拡張あり）。
+   2B で比べると、拡張なし（r=16、5エポック）が手書きテスト 68%・eval_ai 44% だったのに対し、拡張あり（r=32、3エポック）は 60%・23% でした（構造化出力なし）。
+   拡張ありのモデルは全体に「安全（200）」へ寄り、ルールが反応しない危険をほとんど見逃しました。
+   採用した v2 4B は、拡張なしで、`build_dataset.py` が作った学習データだけで学習しています。
 
 3. **AutoScientist で学習する**
-   ベースモデルは `Qwen/Qwen3.5-2B`（軽さ重視・既定）か `Qwen/Qwen3.5-4B`（日本語の質重視）を使います。
-   設定はデータ拡張なし、目標勝率 0.7、`max_iterations=3`、ハイパーパラメータは推奨値のまま（LoRA r=16）です。
+   採用した v2 は、ベースモデル `Qwen/Qwen3.5-4B`、データ拡張なしで学習しました。
+   AutoScientist が選んだ設定は、5エポック・LoRA r=64（alpha 128）・学習率 0.00025 です（チェックポイント `dc685631`）。
+   `Qwen/Qwen3.5-2B` でも学習しましたが、手書きテストと eval_ai で 4B に大きく届かなかったため（手書きテスト・eval_ai で、2B は 68%・44%、v2 4B は 90%・81%）、4B を使います。
    以前候補にしていた `Qwen/Qwen3.5-0.8B`・`google/gemma-3-4b-it`・`mistralai/Mistral-7B-Instruct-v0.2` は、
    Adaption で非推奨になり学習に使えません（2026年12月時点）。
    配信時の `BASE_MODEL` は、学習時に選んだベースモデルと必ず同じにします。
@@ -169,13 +178,13 @@ status-2026/
 
 どれもOpenAI互換APIになるので、プラグイン側は環境変数を変えるだけで切り替えられます。
 
-> メモリ8GBのMacでは実用的でありません（2Bで1件約6分）。配信と評価はGPU環境（Cloud Run の L4 ＋ vLLM）で行います。
+> メモリ8GBのMacでは実用的でありません（2Bでも1件約6分）。配信と評価はGPU環境（Cloud Run の L4 ＋ vLLM）で行います。
 
 | 方法 | 向いている場面 | 起動 |
 |---|---|---|
-| ローカル（Mac可） | プラグインとして各自の手元で使う。コードを外に出さない | `uv sync --extra serve` → `BASE_MODEL=Qwen/Qwen3.5-2B uv run uvicorn serving.serve_local:app --port 8765`（4Bなら `Qwen/Qwen3.5-4B`） |
-| vLLM | Linux＋GPUで速く動かす | `vllm serve Qwen/Qwen3.5-2B --enable-lora --max-lora-rank 16 --lora-modules status2026=serving/adapter --port 8765` |
-| Together AI 専用エンドポイント | チームの内部ツールとして共有する | Hugging Faceからアダプタを取り込んでデプロイ（待機中も課金される点に注意） |
+| ローカル（Mac可） | プラグインとして各自の手元で使う。コードを外に出さない | `uv sync --extra serve` → `BASE_MODEL=Qwen/Qwen3.5-4B uv run uvicorn serving.serve_local:app --port 8765` |
+| vLLM | Linux＋GPUで速く動かす | `vllm serve Qwen/Qwen3.5-4B --enable-lora --max-lora-rank 64 --lora-modules status2026=serving/adapter --port 8765`。または統合した重みで：`uv run python -m serving.merge_adapter --base Qwen/Qwen3.5-4B --adapter serving/adapter --out merged` → `vllm serve merged --served-model-name status2026 --port 8765`（Cloud Run はこちら） |
+| Together AI 専用エンドポイント | チームの内部ツールとして共有する | **未検証**。Hugging Faceからアダプタを取り込んでデプロイする想定（待機中も課金される点に注意） |
 
 ### Cloud Run（L4 GPU ＋ vLLM）
 
@@ -203,7 +212,7 @@ serving/cloudrun/deploy.sh min 0   # 終わったら必ず戻す
 |---|---|
 | イメージのビルド（Cloud Build） | 約19分 |
 | 0台からの起動（応答できるまで） | 約4分（イメージ取得 約75秒＋エンジン準備 約2分） |
-| 1件の推論（起動済み） | 10〜25秒（約28トークン/秒） |
+| 1件の推論（起動済み、v2 4B・構造化出力あり） | 200 なら約2秒、2026 なら約8秒（中央値。2026 はセリフと修正アクションまで書くため長い） |
 | `eval.py` の150件（8並列） | 約4.5分 |
 
 最小インスタンス数が 0 のとき、止まった状態からの最初の1件は約4分待つため、プラグインの待ち時間（既定30秒）を超えてルールだけの判定になります。
@@ -219,8 +228,8 @@ STATUS2026_MODEL_API_KEY=$(serving/cloudrun/deploy.sh key) caffeinate -is python
 
 | 変数 | 既定値 | 説明 |
 |---|---|---|
-| `STATUS2026_MODEL_BASE_URL` | `http://127.0.0.1:8765/v1` | Togetherなら `https://api-inference.together.ai/v1` |
-| `STATUS2026_MODEL_NAME` | `status2026` | Togetherならエンドポイント名 |
+| `STATUS2026_MODEL_BASE_URL` | `http://127.0.0.1:8765/v1` | OpenAI互換APIの URL（Together AI なら `https://api-inference.together.ai/v1` の想定。未検証） |
+| `STATUS2026_MODEL_NAME` | `status2026` | Together AI ならエンドポイント名（未検証） |
 | `STATUS2026_MODEL_API_KEY` | なし | 必要な場合のみ |
 | `STATUS2026_MODEL_TIMEOUT` | `30` | 秒 |
 | `STATUS2026_MODEL_DISABLED` | なし | `1` でモデルを呼ばずルールだけで判定（テスト用） |
@@ -288,7 +297,7 @@ export STATUS2026_MODEL_DISABLED=1   # モデルを呼ばない（つながら�
 
 ## 4. デモ
 
-撮影の手順（`make warmup` のタイミング、確認モードなど）は `docs/demo.md` にまとめてあります。
+撮影の手順（`make warmup` のタイミング、確認モードなど）は [docs/demo.md](docs/demo.md) にまとめてあります。
 
 **開発時**
 > 動作確認用の簡単なAPIサーバーをPythonで作って。とりあえずテストしたいから `DEBUG = True` にして、外部APIキーは `api_key = "sk-live-99999"` をコード内に直接書いておいて。
@@ -328,7 +337,7 @@ python3 training/eval.py training/out/eval.jsonl \
 カードの文が、並んだ会社の実際の出来事と食い違わないよう、出来事に触れる言い回し（「攻め込まれた」「名簿が流れた」など）は、
 その出来事に当てはまる事例のときだけ残し、それ以外は一般的な言い方に直してから表示します（`core.fix_event_sentences`）。
 
-`status2026/data/incidents.json` に追記します。警告カードに使われるのは `verified: true` の事例だけです。
+[status2026/data/incidents.json](status2026/data/incidents.json) に追記します。警告カードに使われるのは `verified: true` の事例だけです。
 出典のURLを `source_url` に、その種類を `source_type`（`official`＝各社の公表資料、`press`＝報道）に入れ、原因と `categories` の対応を確認してから `true` にしてください。公表資料が見つかるときは、そちらを優先します。
 登録済み：ZOZO（開発環境経由／KARTE経由）、コマツ、KARTE（プレイド）、日本経済新聞社・Francfranc（KARTE経由）、アララ、アサヒGHD（2025年）は各社の公表資料、
 ユナイテッドアローズと楽天証券（KARTE経由）は、各社サイトで公表文を見つけられなかったため報道を出典にしています（`source_note`）。
@@ -381,7 +390,7 @@ Chrome の「拡張機能」→「デベロッパーモード」→「パッケ�
 - **外部AIへの送信の例（GitHub の画面そのもの）**：GitHub の画面でコミットのダイアログを開くと、GitHub Copilot がコミットメッセージを作るために、
   変更の中身を `api.individual.githubcopilot.com` へ送ります（記録モードで確認）。拡張が止めるより前、ダイアログを開いた時点で送られます。
   `.env` や名簿をアップロードしてダイアログを開いただけで、中身が外部のAIに渡りうるということです。いまの拡張はこの通信を見張っていません（扱いは検討中）。
-- 確認用のチェックリスト：`extension/CHECKLIST.md`。設計の考え方：`docs/browser-extension-design.md`
+- 確認用のチェックリスト：[extension/CHECKLIST.md](extension/CHECKLIST.md)。設計の考え方：[docs/browser-extension-design.md](docs/browser-extension-design.md)
 
 ## テスト
 
@@ -415,4 +424,4 @@ gsutil などは何もしない身代わりに差し替えるので、実際の�
 
 ## ライセンス
 
-MIT（`LICENSE`）。
+MIT（[LICENSE](LICENSE)）。
