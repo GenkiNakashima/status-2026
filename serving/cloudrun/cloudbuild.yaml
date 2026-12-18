@@ -1,0 +1,22 @@
+# deploy.sh build から呼ばれる。重みを焼き込むためディスクを大きめにとる。
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -f
+      - serving/cloudrun/Dockerfile
+      - --build-arg
+      - BASE_MODEL=${_BASE_MODEL}
+      - --build-arg
+      - ADAPTER=${_ADAPTER}
+      - --build-arg
+      - VLLM_IMAGE=${_VLLM_IMAGE}
+      - -t
+      - ${_IMAGE}
+      - .
+images:
+  - ${_IMAGE}
+options:
+  machineType: E2_HIGHCPU_8
+  diskSizeGb: 200
+timeout: 3600s

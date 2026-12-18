@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "status-2026": {
+      "command": "uv",
+      "args": ["run", "--directory", "${CLAUDE_PLUGIN_ROOT}", "python", "-m", "status2026.server"]
+    }
+  }
+}

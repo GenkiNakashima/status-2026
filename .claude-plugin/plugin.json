@@ -1,0 +1,12 @@
+{
+  "name": "status-2026",
+  "version": "0.1.0",
+  "description": "Status 2026 — Incident Inevitable. Adaptionで学習した独自モデルが、開発時のコードと運用時の操作を監査し、2026年の実インシデントと1013年の賢人の格言で警告するセキュリティプラグイン",
+  "keywords": [
+    "security",
+    "mcp",
+    "hooks",
+    "adaption"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,3 @@
+# extension/manifest.json の "key" は拡張のIDを固定するための公開鍵（秘密ではない）
+extension/manifest.json:generic-api-key:6
+4ba7d84f68d76d3f0f70a095694bb18443757173:extension/manifest.json:generic-api-key:6

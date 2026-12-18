@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Status 2026 for GitHub の設定</title>
+<style>
+  body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; max-width: 640px; margin: 32px auto; color: #2b1d0e; line-height: 1.7; }
+  label { display: block; margin-top: 16px; font-weight: 600; }
+  input[type=text], input[type=password], input[type=number] { width: 100%; padding: 8px; font: inherit; box-sizing: border-box; }
+  button { margin-top: 16px; padding: 8px 16px; font: inherit; }
+  #status { margin-top: 12px; white-space: pre-wrap; }
+  code { background: #f3e6cc; padding: 1px 4px; border-radius: 4px; }
+  .note { font-size: 13px; color: #6b5a44; }
+</style>
+</head>
+<body>
+<h1>Status 2026 for GitHub</h1>
+<p class="note">先にローカルAPIを起動してください：<code>uv run python -m status2026.local_api</code><br>
+トークンは <code>pbcopy &lt; ~/.cache/status2026/extension_token</code> でコピーできます。</p>
+<label for="port">ローカルAPIのポート</label>
+<input id="port" type="number" min="1" max="65535">
+<label for="token">トークン</label>
+<input id="token" type="password" autocomplete="off">
+<label><input id="dryRun" type="checkbox"> 確認モード（判定とカードは本物どおり。ただし「続ける」でも、200 でも、最後は送信しない。public への変更や公開 Gist を安全に試すとき用）</label>
+<label><input id="debug" type="checkbox"> 記録モード（開発用：GitHub の書き込みの通信を、ページのコンソールに [Status2026] で出す。中身の値は出さず、項目名だけ）</label>
+<button id="save">保存して接続テスト</button>
+<div id="status"></div>
+<script src="options.js"></script>
+</body>
+</html>

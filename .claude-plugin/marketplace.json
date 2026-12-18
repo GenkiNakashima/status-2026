@@ -1,0 +1,11 @@
+{
+  "name": "status-2026-marketplace",
+  "owner": { "name": "status-2026 team" },
+  "plugins": [
+    {
+      "name": "status-2026",
+      "source": "./",
+      "description": "Adaptionで学習した独自モデルによる、開発時・操作時のセキュリティ監査プラグイン"
+    }
+  ]
+}

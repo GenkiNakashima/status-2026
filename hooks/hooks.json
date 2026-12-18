@@ -1,0 +1,60 @@
+{
+  "description": "Status 2026: コード書き込み後・Bash実行後（変更されたファイル）と、危険になりうる操作の実行前に自動で監査する",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/audit_hook.py\" code",
+            "timeout": 60
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/audit_hook.py\" bash-post",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/audit_hook.py\" bash",
+            "timeout": 60
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*(post|send|share|invite|upload|export|publish|permission|forward|reply|comment|create_draft|update_file|create_file|transfer|grant).*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/audit_hook.py\" operation",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/audit_hook.py\" warmup",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

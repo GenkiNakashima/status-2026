@@ -1,0 +1,4 @@
+# Cloud Build に送るのは serving/ だけ（学習データやローカル環境は送らない）
+/*
+!/serving/
+/serving/__pycache__/

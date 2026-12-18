@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Status 2026 for GitHub",
+  "version": "0.1.0",
+  "description": "GitHub の画面で危ない操作（public への変更・公開 Gist・画面からのコミット）をする前に、Status 2026 のカードで確認します。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2Qpn3iYhqkMoqhmYbHqTZZ5WWGoQ5skBURbPLIqkTsc4jOqbPAvbbQZJYQmyhaEthG7T3k4F8JBcjWoXj6jbf5IiaSybXirCEHz7kqhMZzGWm4dCEt/HLfSR2L2ruZzfjsmAfSK0x6243lwnGezGvNYK7+mJRw5imI90t9hXBlYerhiDIM0Ryg2Pn9pl/lQkvSKYFGcEjWGN9Jhj05bz1kTS1tQD3HcuJW80ajjgUsnT0SS7KSkvLymy3k79/EPBe0k46jOOJZ01XyhRe9GpbYeSs/ijf8QREKFPSf4DjMOI2T8g3cjUVfU4af9wdYKZqvNnZrPwMjdvpS8sYntK4QIDAQAB",
+  "permissions": ["storage"],
+  "host_permissions": ["https://github.com/*", "https://gist.github.com/*", "http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*", "https://gist.github.com/*"],
+      "js": ["detect.js", "main.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://github.com/*", "https://gist.github.com/*"],
+      "js": ["detect.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "action": { "default_title": "Status 2026 の設定" }
+}

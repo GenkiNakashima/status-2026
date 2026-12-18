@@ -1,0 +1,197 @@
+{
+  "_note": "警告カードに使われるのは verified=true の事例だけです。追加・修正するときは、企業の公式発表か信頼できる報道のURLを source_url に入れ、その種類を source_type（official＝各社の公表資料／press＝報道）に書いてから verified を true にしてください。公式の公表資料が見つかるときは、そちらを優先します。社名と原因の対応を間違えると実在企業への誤情報になるため、未確認のまま true にしないでください。names は、モデルの格言に社名が勝手に書かれていないかを確かめるための別名リストです。date は公表月です。 prompt_case があれば、モデルのプロンプトにはそちらを入れます（学習時の文。カードには出しません）。reference_case を直すときは、学習済みのモデルの入力を変えないよう、元の文を prompt_case に残してください。",
+  "incidents": [
+    {
+      "id": "zozo-devenv-2026",
+      "verified": true,
+      "company": "ZOZO",
+      "short_label": "ZOZO（開発環境経由）",
+      "names": [
+        "ZOZO",
+        "ゾゾ"
+      ],
+      "date": "2026-11",
+      "categories": [
+        "access_control",
+        "secret_hardcoded"
+      ],
+      "reference_case": "ZOZOTOWNの開発環境の脆弱性を突かれ、開発環境の管理用ページから本番で使うクラウドの認証情報を取られて、本番環境のデータベースの一部にも不正アクセスされた。開発環境に複製していた過去の本番データ（氏名・連絡先は伏せ字）など最大約594万人分に漏えいのおそれ（2026年11月公表）",
+      "source_url": "https://corp.zozo.com/information/20261127-029115/",
+      "source_type": "official",
+      "prompt_case": "ZOZOTOWNの開発環境の脆弱性を突かれ、開発環境の管理用ページから本番クラウドの認証情報を取られて本番データベースまで侵入され、最大約594万人分に漏えいのおそれ（2026年11月公表）"
+    },
+    {
+      "id": "komatsu-2026",
+      "verified": true,
+      "company": "コマツ",
+      "short_label": "コマツ",
+      "names": [
+        "コマツ",
+        "小松製作所",
+        "Komatsu"
+      ],
+      "date": "2026-06",
+      "categories": [
+        "access_control",
+        "permission_change"
+      ],
+      "reference_case": "外部ユーザーの招待やファイル共有に使うシステムの設定不備で、登録ユーザーの氏名・メールアドレス等が他の登録ユーザーから閲覧できる状態に（2026年6月公表）",
+      "source_url": "https://www.komatsu.jp/en/newsroom/2026/20260616_3",
+      "source_type": "official"
+    },
+    {
+      "id": "unitedarrows-2026",
+      "verified": true,
+      "company": "ユナイテッドアローズ",
+      "short_label": "ユナイテッドアローズ",
+      "names": [
+        "ユナイテッドアローズ",
+        "UNITED ARROWS",
+        "TABAYA"
+      ],
+      "date": "2026-03",
+      "categories": [
+        "public_share",
+        "permission_change",
+        "data_export_external"
+      ],
+      "reference_case": "退職した元従業員が、在職中にクラウドの外部連携（共有リンク）機能でデータを個人のメールアドレスに送り、退職後にダウンロードして、取引先関係者約1万人分の個人情報を持ち出した（2026年3月公表）",
+      "source_url": "https://internet.watch.impress.co.jp/docs/news/2094082.html",
+      "source_type": "press",
+      "source_note": "同社サイトのお知らせ一覧では公表文を見つけられなかったため報道（INTERNET Watch）。ITmedia・日本経済新聞も同じ内容を報道",
+      "prompt_case": "退職した元従業員が、クラウドの外部連携（共有リンク）機能を使って取引先関係者約1万人分の個人情報を持ち出し（2026年3月公表）"
+    },
+    {
+      "id": "karte-plaid-2026",
+      "verified": true,
+      "company": "プレイド（KARTE）",
+      "short_label": "KARTE（プレイド）",
+      "names": [
+        "KARTE",
+        "プレイド",
+        "カルテ"
+      ],
+      "date": "2026-11",
+      "categories": [
+        "secret_hardcoded",
+        "external_integration",
+        "data_export_external"
+      ],
+      "reference_case": "プレイド「KARTE」への不正アクセスで、外部サービス連携用の認証情報や利用企業の顧客データの一部が漏えい。データ漏えい（可能性含む）は570社、連携用認証情報は754社に影響（2026年11月公表）",
+      "source_url": "https://plaid.co.jp/news/20261120/",
+      "source_type": "official"
+    },
+    {
+      "id": "zozo-karte-2026",
+      "verified": true,
+      "company": "ZOZO",
+      "short_label": "ZOZO（KARTE経由）",
+      "names": [
+        "ZOZO",
+        "ゾゾ"
+      ],
+      "date": "2026-11",
+      "categories": [
+        "external_integration",
+        "data_export_external"
+      ],
+      "reference_case": "委託先KARTEへの不正アクセスで、ZOZOTOWN会員（退会者含む）約1,518万人分の会員ID・年齢・性別・郵便番号などが漏えい（うち約4.7万人はメールアドレス・電話番号も）（2026年11月公表）",
+      "source_url": "https://corp.zozo.com/information/20261120-482917/",
+      "source_type": "official",
+      "prompt_case": "委託先KARTEへの不正アクセスで、ZOZOTOWN会員（退会者含む）約1,518万人分などの情報が漏えい（2026年11月公表）"
+    },
+    {
+      "id": "karte-rakutensec-2026",
+      "verified": true,
+      "company": "楽天証券",
+      "short_label": "楽天証券（KARTE経由）",
+      "names": [
+        "楽天証券",
+        "楽天"
+      ],
+      "date": "2026-12",
+      "categories": [
+        "external_integration",
+        "data_export_external"
+      ],
+      "reference_case": "委託先KARTEへの不正アクセスで、楽天証券の顧客の年代・性別などが最大約156.8万件漏えい（氏名・連絡先は含まれない）（2026年12月公表）",
+      "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/15/57049.html",
+      "source_type": "press",
+      "source_note": "同社サイトのお知らせ一覧ではKARTEの件の公表文を見つけられなかったため報道（ScanNetSecurity）。NHK・CNET Japanも同じ内容を報道。同社の別件（2026年11月、ステージング環境への不正アクセス、約441万件）とは別の事例",
+      "prompt_case": "委託先KARTEへの不正アクセスで、楽天証券の顧客情報（年代・性別など）が最大約156.8万件漏えい（2026年12月公表）"
+    },
+    {
+      "id": "arara-2026",
+      "verified": true,
+      "company": "アララ",
+      "short_label": "アララ（メール配信サービス）",
+      "names": [
+        "アララ"
+      ],
+      "date": "2026-10",
+      "categories": [
+        "external_integration",
+        "data_export_external"
+      ],
+      "reference_case": "メール配信サービス「アララメッセージ」がWebサーバーの脆弱性を突かれて不正アクセスを受け、契約企業が預けていたメールアドレス約8,133万件（重複を除く）が持ち出された（2026年10月公表、件数は11月の第3報）",
+      "source_url": "https://www.arara.com/news/info/20261106_arara",
+      "source_type": "official",
+      "prompt_case": "メール配信サービス「アララメッセージ」が不正アクセスを受け、契約企業が預けていたメールアドレス約8,133万件が漏えい（2026年11月公表）"
+    },
+    {
+      "id": "karte-nikkei-2026",
+      "verified": true,
+      "company": "日本経済新聞社",
+      "short_label": "日本経済新聞社（KARTE経由）",
+      "names": [
+        "日本経済新聞",
+        "日経"
+      ],
+      "date": "2026-11",
+      "categories": [
+        "external_integration",
+        "data_export_external"
+      ],
+      "reference_case": "委託先KARTEへの不正アクセスで、日経ID利用者の情報539万9986件の漏えいを確認（メールアドレス・電話番号は変換済みの文字列、性別、生年月）（2026年11月公表）",
+      "source_url": "https://www.nikkei.co.jp/nikkeiinfo/news/information/1590.html",
+      "source_type": "official",
+      "prompt_case": "委託先KARTEへの不正アクセスで、日経ID利用者の個人情報539万9986件の漏えいを確認（2026年11月公表）"
+    },
+    {
+      "id": "karte-francfranc-2026",
+      "verified": true,
+      "company": "Francfranc",
+      "short_label": "Francfranc（KARTE経由）",
+      "names": [
+        "Francfranc",
+        "フランフラン"
+      ],
+      "date": "2026-11",
+      "categories": [
+        "external_integration",
+        "data_export_external"
+      ],
+      "reference_case": "委託先KARTEへの不正アクセスで、Francfranc会員情報が最大約598万件流出した可能性（2026年11月公表）",
+      "source_url": "https://www.francfranc.co.jp/news/2026/qa3pcqeqbdc7",
+      "source_type": "official"
+    },
+    {
+      "id": "asahi-2025",
+      "verified": true,
+      "company": "アサヒグループホールディングス",
+      "short_label": "アサヒGHD",
+      "names": [
+        "アサヒ"
+      ],
+      "date": "2025-11",
+      "categories": [
+        "weak_auth"
+      ],
+      "reference_case": "拠点のネットワーク機器を経由してデータセンターに侵入され、パスワードの弱点を突かれて管理者権限を奪われ、ランサムウェアで受注・出荷が止まった（2025年9月発生、物流は2026年2月に正常化、ビールの全商品出荷再開は2026年4月）",
+      "source_url": "https://www.asahigroup-holdings.com/newsroom/detail/20251127-0104.html",
+      "source_type": "official",
+      "source_note": "侵入経路は公式発表。パスワードの弱点を突いた管理者権限の奪取は2025年11月27日の記者会見の説明（日経クロステックなどの報道）。出荷再開の時期は報道による",
+      "prompt_case": "ネットワーク機器経由で侵入され、パスワードを盗まれて管理者権限を奪取されランサムウェア被害（2025年9月発生、2026年4月に出荷正常化）"
+    }
+  ]
+}

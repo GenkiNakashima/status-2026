@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>public 化の3段の確認</title>
+<script>
+  // chrome.* の代わり。判定は 2026。確認モードはオフ
+  window.__answers = [];
+  window.__audits = 0;
+  window.chrome = {
+    storage: { local: { get: (d, cb) => cb(d) }, onChanged: { addListener() {} } },
+    runtime: {
+      connect() {
+        const ls = [];
+        return {
+          onMessage: { addListener: (f) => ls.push(f) }, onDisconnect: { addListener() {} }, disconnect() {},
+          postMessage() {
+            window.__audits++;
+            setTimeout(() => ls.forEach((f) => f({ type: "decision", status: 2026, source: "rules", plain: "公開されます" })), 30);
+          },
+        };
+      },
+    },
+  };
+  window.addEventListener("message", (e) => { if (e.data && e.data.__status2026 === "answer") window.__answers.push(e.data); });
+</script>
+<script src="/ext/detect.js"></script>
+<script>Status2026Detect.CONFIG.githubHost = /^127\.0\.0\.1(:\d+)?$/; // テストのサーバーを GitHub とみなす</script>
+<script src="/ext/main.js"></script>
+<script src="/ext/content.js"></script>
+</head>
+<body>
+  <!-- GitHub の Danger Zone の確認の流れ（3段）を真似たもの -->
+  <dialog id="gh" style="width:600px">
+    <div id="s1"><button id="b1">I want to make this repository public</button></div>
+    <div id="s2" hidden><button id="b2">I have read and understand these effects</button></div>
+    <div id="s3" hidden><button id="b3">Make this repository public</button></div>
+  </dialog>
+  <script>
+    document.getElementById("gh").showModal();
+    window.__posted = [];
+    document.getElementById("b1").addEventListener("click", () => { s1.hidden = true; s2.hidden = false; });
+    document.getElementById("b2").addEventListener("click", () => { s2.hidden = true; s3.hidden = false; });
+    document.getElementById("b3").addEventListener("click", async () => {
+      try {
+        await fetch(location.pathname.replace(/\/settings.*$/, "/settings/set_visibility"), { method: "POST", body: new URLSearchParams("visibility=public") });
+        window.__posted.push("sent");
+      } catch (e) { window.__posted.push(e.name); }
+    });
+  </script>
+</body></html>

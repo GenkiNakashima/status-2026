@@ -1,0 +1,11 @@
+[project]
+name = "status-2026"
+version = "0.1.0"
+description = "Status 2026 — Incident Inevitable: security audit plugin powered by an Adaption-trained model"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["mcp>=1.2,<2"]  # mcp 2.x では FastMCP が MCPServer に改名されたため 1.x に固定
+
+[project.optional-dependencies]
+# 独自モデルをローカルで配信するとき（serving/serve_local.py）だけ必要
+serve = ["fastapi", "uvicorn", "transformers", "peft", "accelerate", "torch"]
