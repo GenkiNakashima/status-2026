@@ -147,6 +147,14 @@ class WarmingTimeoutTests(unittest.TestCase):
         (Path(self.tmp.name) / "warming").write_text(str(time.time() - 301))  # 5分を過ぎたら元に戻る
         self.assertEqual(model_client.effective_timeout(), 30)
 
+    def test_warmup_sends_again_after_cloud_run_would_have_stopped(self):
+        # Cloud Run は最後の応答から約5分で止まる。4分半前の応答では「起動済み」とみなさず、warmup を送る
+        from status2026 import warmup
+        (Path(self.tmp.name) / "last_ok").write_text(str(time.time() - 270))
+        self.assertEqual(warmup.skip_reason(), "")
+        model_client.mark_ok()
+        self.assertIn("起動済み", warmup.skip_reason())
+
     def test_timeout_marks_warming(self):
         import socket
         srv = socket.socket()

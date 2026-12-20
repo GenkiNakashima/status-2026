@@ -26,7 +26,7 @@ def skip_reason() -> str:
     if model_client.is_warming():
         return "起動中（ほかの先回りが動いています）"
     if model_client.recently_ok():
-        return "直近10分以内に応答があり、起動済みとみなします"
+        return f"直近{model_client.RECENT_OK_SECONDS // 60}分以内に応答があり、起動済みとみなします"
     return ""
 
 

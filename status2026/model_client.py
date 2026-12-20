@@ -76,7 +76,12 @@ def is_warming() -> bool:
     return age is not None and age < float(os.environ.get("STATUS2026_WARM_WINDOW", WARM_WINDOW))
 
 
-def recently_ok(seconds: float = 600) -> bool:
+# Cloud Run は最後のリクエストから約5分で0台に戻る（2026年12月21日の実測。以前は8〜10分だった）。
+# それより短くして、止まったあとに warmup が「起動済み」とみなして送らない、ということが起きないようにする
+RECENT_OK_SECONDS = 240
+
+
+def recently_ok(seconds: float = RECENT_OK_SECONDS) -> bool:
     age = _stamp_age("last_ok")
     return age is not None and age < seconds
 
