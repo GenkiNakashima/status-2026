@@ -1,0 +1,33 @@
+# 毎週月曜 9:23(日本時間)に、Subako の Agent へ issue の確認を頼む。
+# このファイルを、リポジトリの .github/workflows/ に置く。
+name: Weekly issue check
+on:
+  schedule:
+    - cron: "23 0 * * 1" # UTC
+  workflow_dispatch: # 手動実行ボタン
+permissions: {}
+jobs:
+  ask-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUBAKO_API: ${{ vars.SUBAKO_API || 'https://api.us.cloud.subako.ai' }}
+      SUBAKO_API_KEY: ${{ secrets.SUBAKO_API_KEY }}
+      AGENT_ID: ${{ vars.SUBAKO_AGENT_ID }}
+      VAULT_ID: ${{ vars.SUBAKO_VAULT_ID }}
+    steps:
+      - name: Session を作り、確認を頼む
+        run: |
+          set -euo pipefail
+          session=$(jq -n --arg a "$AGENT_ID" --arg v "$VAULT_ID" --arg n "週次issue確認 $(TZ=Asia/Tokyo date +%F)" \
+            '{agent_id: $a, vault_ids: [$v], display_name: $n}' |
+            curl -fsS -X POST "$SUBAKO_API/v1/sessions" \
+              -H "Authorization: Bearer $SUBAKO_API_KEY" -H "Content-Type: application/json" -d @-)
+          id=$(jq -er .id <<<"$session")
+          token=$(jq -er .session_token <<<"$session")
+          echo "::add-mask::$token"
+          jq -n --arg r "$GITHUB_REPOSITORY" \
+            '{type: "input", text: "\($r) の過去7日間のissueを確認して。件数、未対応のもの、最初に着手すべき1件とその理由をまとめて。issueの作成や外部への通知はしないで。"}' |
+            curl -fsS -X POST "$SUBAKO_API/v1/sessions/$id/events" \
+              -H "Authorization: Bearer $token" -H "Content-Type: application/json" -d @-
+          echo "Session: $id" >> "$GITHUB_STEP_SUMMARY"
